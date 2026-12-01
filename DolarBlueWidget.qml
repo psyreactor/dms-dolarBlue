@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -159,7 +160,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankSVGIcon {
+            DSVGIcon {
                 source: root.displayIconSource
                 size: Theme.iconSize - 7
                 anchors.verticalCenter: parent.verticalCenter
@@ -201,7 +202,7 @@ PluginComponent {
                 anchors.centerIn: parent
                 spacing: 2
 
-                DankSVGIcon {
+                DSVGIcon {
                     source: root.displayIconSource
                     size: Theme.iconSize
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -322,7 +323,7 @@ PluginComponent {
             }
         }
 
-        DankRipple {
+        DRipple {
             id: rateRipple
             anchors.fill: parent
             cornerRadius: rateBg.topRAnim
@@ -337,7 +338,7 @@ PluginComponent {
             anchors.rightMargin: Theme.spacingM
             spacing: Theme.spacingS
 
-            DankIcon {
+            DIcon {
                 name: rateRow.isCurrent ? "check_circle" : "radio_button_unchecked"
                 size: 16
                 color: rateRow.isCurrent ? rateRow.accentColor : Theme.surfaceVariantText
@@ -345,7 +346,7 @@ PluginComponent {
                 Layout.alignment: Qt.AlignVCenter
             }
 
-            DankSVGIcon {
+            DSVGIcon {
                 source: rateRow.iconSource
                 size: 18
                 colorOverride: rateRow.accentColor
@@ -430,7 +431,7 @@ PluginComponent {
                                 anchors.verticalCenter: parent.verticalCenter
                                 color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
 
-                                DankSVGIcon {
+                                DSVGIcon {
                                     source: root.displayIconSource
                                     size: 22
                                     anchors.centerIn: parent
@@ -483,16 +484,16 @@ PluginComponent {
                             Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
                             Behavior on color { ColorAnimation { duration: 150 } }
 
-                            DankRipple { id: refreshRipple; anchors.fill: parent; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
+                            DRipple { id: refreshRipple; anchors.fill: parent; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
 
-                            DankSpinner {
+                            DSpinner {
                                 size: 20
                                 color: Theme.primary
                                 anchors.centerIn: parent
                                 visible: root.loading
                             }
 
-                            DankIcon {
+                            DIcon {
                                 name: "refresh"
                                 size: 20
                                 color: Theme.primary
@@ -561,7 +562,7 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: "currency_exchange"
                                     size: 14
                                     color: Theme.surfaceText
@@ -647,7 +648,7 @@ PluginComponent {
                             anchors.centerIn: parent
                             spacing: Theme.spacingS
 
-                            DankIcon {
+                            DIcon {
                                 name: "open_in_new"
                                 size: 18
                                 color: Theme.primary
@@ -692,7 +693,7 @@ PluginComponent {
                             anchors.centerIn: parent
                             spacing: Theme.spacingS
 
-                            DankIcon {
+                            DIcon {
                                 name: "open_in_new"
                                 size: 18
                                 color: Theme.secondary
@@ -747,7 +748,7 @@ PluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
 
-                        DankIcon { name: "info"; size: 16; color: Theme.primary }
+                        DIcon { name: "info"; size: 16; color: Theme.primary }
 
                         StyledText {
                             text: root.toastText
